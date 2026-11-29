@@ -5,8 +5,8 @@
 
 ## Introduction
 
-*Dynamite* is a 3-sided rhythm game (bottom bar + left and right side rails) featuring Tap, Chain (slide), and Hold notes. **Dynamite : Revival** is a non-commercial fan-made native 64-bit rebuild for modern Android devices
-Offline Rating based on the original [dynamite-offline-rating](https://github.com/Jelly-RayTian/dynamite-offline-rating) and modified by **KiLiSAME** with a refreshed interface and expanded offline progression systems.
+- *Dynamite* is a 3-sided rhythm game (bottom bar + left and right side rails) featuring Tap, Chain (slide), and Hold notes. **Dynamite : Revival** is a non-commercial fan-made native 64-bit rebuild for modern Android devices
+- Offline Rating based on the original [dynamite-offline-rating](https://github.com/Jelly-RayTian/dynamite-offline-rating) and modified by **KiLiSAME** with a refreshed interface and expanded offline progression systems.
 
 ## Copyright & License
 
