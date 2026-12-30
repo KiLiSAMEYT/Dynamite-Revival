@@ -30,11 +30,11 @@
 
 ## Preview
 
-| Single Play — Diagonal Song Wheel & Practice Mode | Offline Potential (`PTT`) & Ranked / Unranked / Total 50 Board |
+| Song Select | Ranked / Unranked / Total 50 Board |
 | :---: | :---: |
 | ![Song Select](assets/preview_song_select.jpg) | ![Potential Score Board](assets/preview_score_board.jpg) |
 
-| 3-Sided Gameplay — Hold & Side Rails + Arcaea Hit FX | 3-Sided Gameplay — Monochrome Stage & Perfect Burst |
+| Gameplay | Gameplay again zz |
 | :---: | :---: |
 | ![Gameplay Hold & Side Rails](assets/preview_gameplay_hold.jpg) | ![Gameplay Perfect Burst](assets/preview_gameplay_burst.jpg) |
 
