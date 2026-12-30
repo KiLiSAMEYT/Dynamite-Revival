@@ -17,15 +17,17 @@ import android.view.View;
 
 import java.util.Locale;
 
+import tech.dynami.game.AppFont;
+
 /**
  * Renders one slanted parallelogram card on the Best-20 board, faithfully matching ORPCardView in orp_ui.m.
  */
 public final class Best20CardView extends View {
-    public static final int COL_ACCENT = Color.rgb(61, 214, 255);
-    public static final int COL_GOLD   = Color.rgb(255, 204, 64);
-    public static final int COL_TEXT   = Color.rgb(240, 246, 255);
-    public static final int COL_DIM    = Color.rgb(160, 176, 204);
-    public static final int COL_FAINT  = Color.argb(140, 160, 176, 204);
+    public static final int COL_ACCENT = Color.rgb(242, 242, 246);
+    public static final int COL_GOLD   = Color.WHITE;
+    public static final int COL_TEXT   = Color.rgb(246, 246, 248);
+    public static final int COL_DIM    = Color.rgb(170, 170, 176);
+    public static final int COL_FAINT  = Color.argb(145, 162, 162, 168);
 
     private int mRank; // 0-based
     private boolean mFilled;
@@ -70,18 +72,17 @@ public final class Best20CardView extends View {
         super(context);
         mRank = rank;
         mBorderPaint.setStyle(Paint.Style.STROKE);
-        Typeface sansBold = Typeface.create("sans-serif", Typeface.BOLD);
-        Typeface monoBold = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD);
+        Typeface reg = AppFont.regular(context);
 
-        mTitlePaint.setTypeface(sansBold);
-        mSubPaint.setTypeface(sansBold);
-        mDetailPaint.setTypeface(Typeface.MONOSPACE);
-        mScorePaint.setTypeface(monoBold);
-        mAccPaint.setTypeface(monoBold);
-        mRatingPaint.setTypeface(monoBold);
-        mRankPaint.setTypeface(monoBold);
-        mInitialPaint.setTypeface(sansBold);
-        mBadgePaint.setTypeface(sansBold);
+        mTitlePaint.setTypeface(reg);
+        mSubPaint.setTypeface(reg);
+        mDetailPaint.setTypeface(reg);
+        mScorePaint.setTypeface(reg);
+        mAccPaint.setTypeface(reg);
+        mRatingPaint.setTypeface(reg);
+        mRankPaint.setTypeface(reg);
+        mInitialPaint.setTypeface(reg);
+        mBadgePaint.setTypeface(reg);
     }
 
     public static int difficultyColor(String label) {
@@ -94,7 +95,6 @@ public final class Best20CardView extends View {
         if ("MEGA".equals(cls))   return Color.rgb(214, 104, 255);
         if ("GIGA".equals(cls))   return Color.rgb(190, 200, 218);
         if ("TERA".equals(cls))   return Color.rgb(255, 92, 116);
-        // Per Custom_Import_Tutorial_EN.md: custom difficulty names use the TERA layout/color!
         return Color.rgb(255, 92, 116);
     }
 
@@ -187,11 +187,11 @@ public final class Best20CardView extends View {
 
         makeParallelogram(mCardPath, 0f, 0f, w, h, sk);
 
-        // 1. Card background gradient
+        // 1. Card background gradient (Monochrome Charcoal-Black)
         mBgPaint.setShader(new LinearGradient(
             0, 0, w, h,
-            Color.argb(208, 30, 40, 68),
-            Color.argb(224, 10, 14, 28),
+            Color.argb(216, 30, 30, 34),
+            Color.argb(232, 10, 10, 12),
             Shader.TileMode.CLAMP
         ));
         c.save();
@@ -219,12 +219,13 @@ public final class Best20CardView extends View {
             if (mFilled) {
                 long hash = 5381;
                 for (int i = 0; i < mTitle.length(); i++) hash = hash * 33 + mTitle.charAt(i);
-                float hue = (float) (Math.abs(hash) % 360L);
-                c1 = Color.HSVToColor(new float[]{hue, 0.42f, 0.72f});
-                c2 = Color.HSVToColor(new float[]{(hue + 36f) % 360f, 0.55f, 0.26f});
+                int g1 = 62 + (int) (Math.abs(hash) % 48L);
+                int g2 = 24 + (int) (Math.abs(hash / 7L) % 24L);
+                c1 = Color.rgb(g1, g1, g1 + 2);
+                c2 = Color.rgb(g2, g2, g2 + 2);
             } else {
-                c1 = Color.rgb(52, 62, 86);
-                c2 = Color.rgb(22, 28, 44);
+                c1 = Color.rgb(44, 44, 48);
+                c2 = Color.rgb(18, 18, 20);
             }
             mArtPaint.setShader(new LinearGradient(0, 0, artW + sk, h, c1, c2, Shader.TileMode.CLAMP));
             c.drawPath(mArtPath, mArtPaint);
@@ -255,12 +256,12 @@ public final class Best20CardView extends View {
         int rankBg;
         int rankFg;
         if (mFilled && mRank < 3) {
-            if (mRank == 0) rankBg = COL_GOLD;
-            else if (mRank == 1) rankBg = Color.rgb(214, 224, 240);
-            else rankBg = Color.rgb(226, 150, 100);
-            rankFg = Color.rgb(10, 14, 26);
+            if (mRank == 0) rankBg = Color.WHITE;
+            else if (mRank == 1) rankBg = Color.rgb(212, 212, 218);
+            else rankBg = Color.rgb(174, 174, 180);
+            rankFg = Color.rgb(10, 10, 12);
         } else {
-            rankBg = Color.argb(135, 0, 0, 0);
+            rankBg = Color.argb(155, 0, 0, 0);
             rankFg = COL_TEXT;
         }
         mFillPaint.setColor(rankBg);
@@ -366,11 +367,11 @@ public final class Best20CardView extends View {
         // 6. Parallelogram outer border
         mBorderPaint.setStrokeWidth(Math.max(1.5f, h * 0.032f));
         if (mFilled && mRank == 0) {
-            mBorderPaint.setColor(Color.argb(220, 255, 204, 64));
+            mBorderPaint.setColor(Color.argb(225, 255, 255, 255));
         } else if (mFilled) {
-            mBorderPaint.setColor(Color.argb(45, 255, 255, 255));
+            mBorderPaint.setColor(Color.argb(55, 255, 255, 255));
         } else {
-            mBorderPaint.setColor(Color.argb(20, 255, 255, 255));
+            mBorderPaint.setColor(Color.argb(24, 255, 255, 255));
         }
         makeParallelogram(mCardPath, 1f, 1f, w - 1f, h - 1f, sk);
         c.drawPath(mCardPath, mBorderPaint);

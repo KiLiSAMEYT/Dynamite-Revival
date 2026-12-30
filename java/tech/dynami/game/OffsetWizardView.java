@@ -75,7 +75,7 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
         int sw = ctx.getResources().getDisplayMetrics().widthPixels;
         int sh = ctx.getResources().getDisplayMetrics().heightPixels;
 
-        setBackgroundColor(Color.argb(228, 5, 8, 16));
+        setBackgroundColor(Color.argb(232, 4, 4, 6));
         setClickable(true);
 
         int cardW = Math.round(sw * 0.80f);
@@ -86,9 +86,9 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(padH, padV, padH, padV);
         GradientDrawable cardBg = new GradientDrawable();
-        cardBg.setColor(Color.argb(248, 12, 18, 28));
+        cardBg.setColor(Color.argb(250, 14, 14, 16));
         cardBg.setCornerRadius(sh * 0.032f);
-        cardBg.setStroke(Math.max(2, Math.round(sh * 0.003f)), Color.rgb(61, 224, 242));
+        cardBg.setStroke(Math.max(2, Math.round(sh * 0.003f)), Color.WHITE);
         card.setBackground(cardBg);
         card.setClickable(true);
 
@@ -106,12 +106,12 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
             "音频延迟校准向导（3 拍引导 · 1 拍点击）"
         ));
         titleTv.setTextColor(Color.WHITE);
-        titleTv.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        AppFont.apply(titleTv);
         titleTv.setTextSize(TypedValue.COMPLEX_UNIT_PX, sh * 0.036f);
         hdr.addView(titleTv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView closeBtn = makePillButton(ctx, mSettings.tr("Đóng", "Close", "关闭"),
-            Color.argb(170, 32, 40, 58), Color.rgb(215, 228, 245), sh, new OnClickListener() {
+            Color.argb(180, 34, 34, 38), Color.rgb(236, 236, 240), sh, new OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     stopCalibration();
@@ -123,8 +123,8 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
 
         // 2. Instruction / Live Status Banner
         mStatusBannerTv = new TextView(ctx);
-        mStatusBannerTv.setTextColor(Color.rgb(185, 238, 255));
-        mStatusBannerTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        mStatusBannerTv.setTextColor(Color.rgb(230, 230, 235));
+        AppFont.apply(mStatusBannerTv);
         mStatusBannerTv.setTextSize(TypedValue.COMPLEX_UNIT_PX, sh * 0.029f);
         mStatusBannerTv.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams stLp = new LinearLayout.LayoutParams(
@@ -154,8 +154,8 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
 
             TextView lbl = new TextView(ctx);
             lbl.setText(mSettings.tr("Lần thử " + (i + 1), "Trial " + (i + 1), "第 " + (i + 1) + " 次"));
-            lbl.setTextColor(Color.rgb(175, 195, 222));
-            lbl.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+            lbl.setTextColor(Color.rgb(176, 176, 182));
+            AppFont.apply(lbl);
             lbl.setTextSize(TypedValue.COMPLEX_UNIT_PX, sh * 0.025f);
             lbl.setGravity(Gravity.CENTER);
             slot.addView(lbl);
@@ -163,7 +163,7 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
             TextView val = new TextView(ctx);
             val.setText("— ms");
             val.setTextColor(Color.WHITE);
-            val.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+            AppFont.apply(val);
             val.setTextSize(TypedValue.COMPLEX_UNIT_PX, sh * 0.036f);
             val.setGravity(Gravity.CENTER);
             mTrialValTvs[i] = val;
@@ -184,7 +184,7 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
         actRow.setOrientation(LinearLayout.HORIZONTAL);
         actRow.setGravity(Gravity.CENTER);
 
-        mStartRetryBtn = makePillButton(ctx, "", Color.rgb(28, 128, 168), Color.WHITE, sh, new OnClickListener() {
+        mStartRetryBtn = makePillButton(ctx, "", Color.rgb(42, 42, 46), Color.WHITE, sh, new OnClickListener() {
             @Override
             public void onClick(View v) {
                 startCalibration();
@@ -193,7 +193,7 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
         LinearLayout.LayoutParams b1Lp = new LinearLayout.LayoutParams(0, Math.round(sh * 0.086f), 1f);
         actRow.addView(mStartRetryBtn, b1Lp);
 
-        mApplyBtn = makePillButton(ctx, "", Color.rgb(38, 208, 152), Color.rgb(8, 22, 18), sh, new OnClickListener() {
+        mApplyBtn = makePillButton(ctx, "", Color.WHITE, Color.rgb(10, 10, 12), sh, new OnClickListener() {
             @Override
             public void onClick(View v) {
                 stopCalibration();
@@ -220,7 +220,7 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
         TextView tv = new TextView(ctx);
         tv.setText(text);
         tv.setTextColor(fgCol);
-        tv.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        AppFont.apply(tv);
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, sh * 0.029f);
         tv.setGravity(Gravity.CENTER);
         int padH = Math.round(sh * 0.036f);
@@ -239,18 +239,18 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
         for (int i = 0; i < 4; i++) {
             boolean filled = (i < mTrialCount);
             GradientDrawable gd = new GradientDrawable();
-            gd.setColor(filled ? Color.argb(110, 32, 168, 210) : Color.argb(150, 18, 24, 38));
+            gd.setColor(filled ? Color.argb(130, 88, 88, 94) : Color.argb(165, 20, 20, 24));
             gd.setCornerRadius(sh * 0.022f);
             gd.setStroke(Math.max(1, Math.round(sh * 0.0022f)),
-                filled ? Color.rgb(61, 224, 242) : Color.argb(65, 255, 255, 255));
+                filled ? Color.WHITE : Color.argb(68, 255, 255, 255));
             mTrialCards[i].setBackground(gd);
 
             if (filled) {
                 mTrialValTvs[i].setText(String.format(Locale.US, "%+d ms", mTrialDeltas[i]));
-                mTrialValTvs[i].setTextColor(Color.rgb(165, 250, 255));
+                mTrialValTvs[i].setTextColor(Color.WHITE);
             } else {
                 mTrialValTvs[i].setText("— ms");
-                mTrialValTvs[i].setTextColor(Color.argb(130, 190, 205, 225));
+                mTrialValTvs[i].setTextColor(Color.argb(130, 185, 185, 192));
             }
         }
 
@@ -314,8 +314,9 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
                 }
             });
             mState = STATE_RUNNING;
-            mStartNano = SystemClock.elapsedRealtimeNanos();
+            long hwLeadNs = Math.round(mPlayer.getEstimatedOutputLatencyMs() * 1_000_000.0);
             mPlayer.start();
+            mStartNano = System.nanoTime() + hwLeadNs;
             refreshUiState(sh);
             Choreographer.getInstance().postFrameCallback(this);
         } catch (Throwable t) {
@@ -341,9 +342,9 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
     @Override
     public void doFrame(long frameTimeNanos) {
         if (mState != STATE_RUNNING || mPlayer == null) return;
-        long nowNano = SystemClock.elapsedRealtimeNanos();
+        long nowNano = System.nanoTime();
         long refNano = (Math.abs(nowNano - frameTimeNanos) < 50_000_000L)
-            ? (frameTimeNanos + 6_000_000L)
+            ? (frameTimeNanos + 8_000_000L)
             : nowNano;
         double rawMs = (refNano - mStartNano) / 1_000_000.0;
 
@@ -392,7 +393,7 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
         }
         if (mState != STATE_RUNNING || mTrialCount >= 4) return;
 
-        long nowNano   = SystemClock.elapsedRealtimeNanos();
+        long nowNano   = System.nanoTime();
         long nowUpMs   = SystemClock.uptimeMillis();
         long eventUpMs = ev != null ? ev.getEventTime() : nowUpMs;
         long ageMs     = Math.max(0L, Math.min(45L, nowUpMs - eventUpMs));
@@ -443,7 +444,7 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
 
         PulseStageView(Context ctx) {
             super(ctx);
-            mText.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+            AppFont.applyPaint(ctx, mText);
             mText.setTextAlign(Paint.Align.CENTER);
         }
 
@@ -464,26 +465,26 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
 
             mRect.set(2f, 2f, w - 2f, h - 2f);
             mPaint.setStyle(Paint.Style.FILL);
-            mPaint.setColor(Color.argb(215, 8, 13, 22));
+            mPaint.setColor(Color.argb(225, 10, 10, 12));
             c.drawRoundRect(mRect, h * 0.10f, h * 0.10f, mPaint);
 
             long flashAge = SystemClock.uptimeMillis() - mLastTapFlashWallMs;
             float tapFlash = (flashAge >= 0 && flashAge < 230L) ? (1f - flashAge / 230f) : 0f;
 
             if (tapFlash > 0.01f) {
-                mPaint.setColor(Color.argb(Math.round(98f * tapFlash), 68, 240, 192));
+                mPaint.setColor(Color.argb(Math.round(92f * tapFlash), 255, 255, 255));
                 c.drawRoundRect(mRect, h * 0.10f, h * 0.10f, mPaint);
             }
 
             mPaint.setStyle(Paint.Style.STROKE);
             mPaint.setStrokeWidth(Math.max(2f, h * 0.012f));
-            mPaint.setColor(tapFlash > 0.05f ? Color.WHITE : Color.argb(125, 61, 224, 242));
+            mPaint.setColor(tapFlash > 0.05f ? Color.WHITE : Color.argb(130, 220, 220, 225));
             c.drawRoundRect(mRect, h * 0.10f, h * 0.10f, mPaint);
 
             float cx = w * 0.5f, cy = h * 0.56f;
 
             if (mState == STATE_RUNNING) {
-                double audioMs = currentWizardAudioMsAt(SystemClock.elapsedRealtimeNanos());
+                double audioMs = currentWizardAudioMsAt(System.nanoTime());
                 double relBeats = (audioMs - FIRST_BEAT_MS) / (double) BEAT_INTERVAL_MS;
                 int curBeatIdx = (int) Math.floor(relBeats + 0.06);
                 int activeStep = (curBeatIdx < 0) ? -1 : (curBeatIdx % 4);
@@ -510,19 +511,19 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
 
                     mPaint.setStyle(Paint.Style.FILL);
                     if (isLit) {
-                        mPaint.setColor(isTapStep ? Color.argb(235, 42, 226, 165) : Color.argb(210, 42, 178, 232));
+                        mPaint.setColor(isTapStep ? Color.WHITE : Color.argb(215, 118, 118, 124));
                     } else {
-                        mPaint.setColor(isTapStep ? Color.argb(72, 42, 185, 140) : Color.argb(60, 24, 34, 52));
+                        mPaint.setColor(isTapStep ? Color.argb(72, 185, 185, 192) : Color.argb(65, 28, 28, 32));
                     }
                     c.drawRoundRect(mRect, pillH * 0.5f, pillH * 0.5f, mPaint);
 
                     mPaint.setStyle(Paint.Style.STROKE);
                     mPaint.setStrokeWidth(Math.max(1.5f, h * 0.009f));
-                    mPaint.setColor(isLit ? Color.WHITE : (isTapStep ? Color.rgb(72, 232, 178) : Color.argb(90, 180, 205, 235)));
+                    mPaint.setColor(isLit ? Color.WHITE : (isTapStep ? Color.rgb(220, 220, 226) : Color.argb(95, 180, 180, 186)));
                     c.drawRoundRect(mRect, pillH * 0.5f, pillH * 0.5f, mPaint);
 
                     mText.setTextSize(pillH * 0.56f);
-                    mText.setColor(isLit && isTapStep ? Color.rgb(8, 26, 20) : Color.WHITE);
+                    mText.setColor(isLit && isTapStep ? Color.rgb(10, 10, 12) : Color.WHITE);
                     c.drawText(labels[s], (px1 + px2) * 0.5f, pillY + pillH * 0.20f, mText);
                 }
 
@@ -536,20 +537,20 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
                     float approachR = baseR * (1.0f + (float) (beatsUntilTap / 1.25) * 0.92f);
                     mPaint.setStyle(Paint.Style.STROKE);
                     mPaint.setStrokeWidth(Math.max(3f, h * 0.020f));
-                    mPaint.setColor(Color.argb(220, 72, 245, 190));
+                    mPaint.setColor(Color.argb(225, 255, 255, 255));
                     c.drawCircle(cx, cy + h * 0.08f, approachR, mPaint);
                 }
 
                 boolean onTapBeat = (activeStep == 3);
                 mPaint.setStyle(Paint.Style.FILL);
                 mPaint.setColor(onTapBeat
-                    ? Color.argb(Math.round(75f + 125f * beatPulse), 62, 238, 178)
-                    : Color.argb(Math.round(30f + 70f * beatPulse), 61, 224, 248));
+                    ? Color.argb(Math.round(75f + 125f * beatPulse), 255, 255, 255)
+                    : Color.argb(Math.round(30f + 70f * beatPulse), 185, 185, 192));
                 c.drawCircle(cx, cy + h * 0.08f, baseR, mPaint);
 
                 mPaint.setStyle(Paint.Style.STROKE);
                 mPaint.setStrokeWidth(Math.max(2.5f, h * 0.018f));
-                mPaint.setColor(onTapBeat ? Color.rgb(120, 255, 205) : Color.argb(175, 61, 224, 248));
+                mPaint.setColor(onTapBeat ? Color.WHITE : Color.argb(180, 210, 210, 216));
                 c.drawCircle(cx, cy + h * 0.08f, baseR, mPaint);
 
                 mText.setTextSize(h * 0.135f);
@@ -558,17 +559,17 @@ public final class OffsetWizardView extends FrameLayout implements Choreographer
                     cx, cy + h * 0.125f, mText);
             } else if (mState == STATE_DONE) {
                 mText.setTextSize(h * 0.23f);
-                mText.setColor(Color.rgb(92, 245, 185));
+                mText.setColor(Color.WHITE);
                 c.drawText(String.format(Locale.US, "Offset: %+d ms", mRecommendedOffsetMs), cx, cy - h * 0.06f, mText);
 
                 mText.setTextSize(h * 0.12f);
-                mText.setColor(Color.argb(215, 210, 228, 248));
+                mText.setColor(Color.argb(215, 200, 200, 206));
                 String detail = String.format(Locale.US, "(%+d ms  ·  %+d ms  ·  %+d ms  ·  %+d ms)",
                     mTrialDeltas[0], mTrialDeltas[1], mTrialDeltas[2], mTrialDeltas[3]);
                 c.drawText(detail, cx, cy + h * 0.16f, mText);
             } else {
                 mText.setTextSize(h * 0.15f);
-                mText.setColor(Color.rgb(175, 242, 255));
+                mText.setColor(Color.rgb(232, 232, 236));
                 c.drawText(mSettings.tr("CHẠM ĐỂ BẮT ĐẦU (1 - 2 - 3 - BẤM!)", "TAP TO START (1 - 2 - 3 - TAP!)", "点击开始校准 (1 - 2 - 3 - 点击!)"),
                     cx, cy + h * 0.02f, mText);
             }

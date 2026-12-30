@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Dynamite Revival Emblem">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17171c"/>
+      <stop offset="52%" stop-color="#0b0b0f"/>
+      <stop offset="100%" stop-color="#15151a"/>
+    </linearGradient>
+    <linearGradient id="silverBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cfd8e3"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cfd8e3"/>
+    </linearGradient>
+    <linearGradient id="cyanBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1ea7e1"/>
+      <stop offset="50%" stop-color="#a8ecff"/>
+      <stop offset="100%" stop-color="#1ea7e1"/>
+    </linearGradient>
+    <linearGradient id="blueFlick" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1854ff"/>
+      <stop offset="100%" stop-color="#5a9cff"/>
+    </linearGradient>
+    <linearGradient id="redFlick" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff5e74"/>
+      <stop offset="100%" stop-color="#ff1a3a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Monochrome obsidian rounded badge -->
+  <rect x="8" y="8" width="240" height="240" rx="46" ry="46" fill="url(#bgGrad)" stroke="#f5f5fa" stroke-width="5"/>
+  <rect x="18" y="18" width="220" height="220" rx="38" ry="38" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- Subtle diagonal monochrome sheen -->
+  <polygon points="150,18 202,18 118,238 66,238" fill="#ffffff" fill-opacity="0.035"/>
+
+  <!-- 3-sided U-shaped judgment rail frame -->
+  <line x1="48" y1="54" x2="48" y2="196" stroke="#f5f5fa" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="208" y1="54" x2="208" y2="196" stroke="#f5f5fa" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="30" y1="196" x2="226" y2="196" stroke="#f5f5fa" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Subtle lane guide ticks -->
+  <line x1="80" y1="68" x2="80" y2="190" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+  <line x1="128" y1="68" x2="128" y2="190" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+  <line x1="176" y1="68" x2="176" y2="190" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+
+  <!-- Left & Right vertical rail notes -->
+  <rect x="42" y="102" width="12" height="40" rx="3" fill="#ffffff"/>
+  <rect x="45.5" y="108" width="5" height="28" rx="1.5" fill="#d8e4f2"/>
+  <rect x="202" y="124" width="12" height="40" rx="3" fill="url(#cyanBar)"/>
+
+  <!-- Silver-White normal tap note bar -->
+  <rect x="74" y="170" width="58" height="12" rx="3.5" fill="url(#silverBar)"/>
+
+  <!-- Sky-Cyan chain slide note bar + center diamond -->
+  <rect x="122" y="140" width="60" height="10" rx="3" fill="url(#cyanBar)"/>
+  <polygon points="152,135 162,145 152,155 142,145" fill="#0d1118" stroke="#68d8ff" stroke-width="2.5"/>
+  <polygon points="152,140 157,145 152,150 147,145" fill="#e6faff"/>
+
+  <!-- Electric Blue LEFT flick note (<) -->
+  <polygon points="122,108 76,108 66,115 76,122 122,122" fill="url(#blueFlick)" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M98 94 L90 100 L98 106 M110 94 L102 100 L110 106" fill="none" stroke="#9ac4ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Blazing Crimson RIGHT flick note (>) -->
+  <polygon points="134,76 180,76 190,83 180,90 134,90" fill="url(#redFlick)" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M148 62 L156 68 L148 74 M160 62 L168 68 L160 74" fill="none" stroke="#ffb8c2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Geometric DR monogram under judgment line -->
+  <g transform="translate(128, 220)" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-24,-10 L-13,-10 C-5,-10 -5,10 -13,10 L-24,10 Z"/>
+    <path d="M6,10 L6,-10 L17,-10 C24,-10 24,0 17,0 L6,0 M16,0 L24,10"/>
+    <circle cx="-1" cy="0" r="1.8" fill="#ffffff" stroke="none"/>
+  </g>
+</svg>

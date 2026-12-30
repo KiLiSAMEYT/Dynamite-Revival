@@ -104,37 +104,37 @@ public final class PotentialPosterExporter {
                     Bitmap poster = Bitmap.createBitmap(posterW, posterH, Bitmap.Config.ARGB_8888);
                     Canvas c = new Canvas(poster);
 
-                    // 1. Deep cyber-navy gradient background + subtle diagonal light beams
+                    // 1. Deep monochrome obsidian gradient background + subtle diagonal white/silver light beams
                     Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
                     bgPaint.setShader(new LinearGradient(
                         0, 0, posterW, posterH,
-                        new int[]{Color.rgb(12, 18, 42), Color.rgb(8, 12, 26), Color.rgb(14, 20, 44)},
+                        new int[]{Color.rgb(16, 16, 18), Color.rgb(8, 8, 10), Color.rgb(18, 18, 20)},
                         new float[]{0f, 0.55f, 1f},
                         Shader.TileMode.CLAMP
                     ));
                     c.drawRect(0, 0, posterW, posterH, bgPaint);
 
                     Paint beamPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                    beamPaint.setColor(Color.argb(18, 61, 214, 255));
+                    beamPaint.setColor(Color.argb(16, 255, 255, 255));
                     beamPaint.setStrokeWidth(posterW * 0.11f);
                     c.drawLine(posterW * 0.88f, -100f, posterW * 0.56f, posterH + 100f, beamPaint);
-                    beamPaint.setColor(Color.argb(12, 255, 198, 64));
+                    beamPaint.setColor(Color.argb(12, 210, 210, 215));
                     beamPaint.setStrokeWidth(posterW * 0.05f);
                     c.drawLine(posterW * 0.24f, -100f, posterW * 0.04f, posterH + 100f, beamPaint);
 
-                    // 2. Top glass header card
+                    // 2. Top monochrome charcoal glass header card
                     RectF hdrRect = new RectF(padX, 34f, posterW - padX, headerH - 22f);
                     Paint cardBg = new Paint(Paint.ANTI_ALIAS_FLAG);
                     cardBg.setShader(new LinearGradient(
                         hdrRect.left, hdrRect.top, hdrRect.right, hdrRect.bottom,
-                        Color.argb(228, 22, 34, 64), Color.argb(236, 10, 15, 30),
+                        Color.argb(232, 30, 30, 34), Color.argb(242, 12, 12, 14),
                         Shader.TileMode.CLAMP
                     ));
                     c.drawRoundRect(hdrRect, 26f, 26f, cardBg);
                     Paint borderP = new Paint(Paint.ANTI_ALIAS_FLAG);
                     borderP.setStyle(Paint.Style.STROKE);
                     borderP.setStrokeWidth(2.5f);
-                    borderP.setColor(Color.argb(125, 61, 214, 255));
+                    borderP.setColor(Color.argb(140, 255, 255, 255));
                     c.drawRoundRect(hdrRect, 26f, 26f, borderP);
 
                     // Active Companion Avatar inside Header
@@ -146,7 +146,7 @@ public final class PotentialPosterExporter {
                     float avW    = (avBot - avTop) * 0.82f;
                     RectF avRect = new RectF(avLeft, avTop, avLeft + avW, avBot);
                     Paint avFill = new Paint(Paint.ANTI_ALIAS_FLAG);
-                    avFill.setColor(Color.argb(180, 14, 22, 42));
+                    avFill.setColor(Color.argb(190, 16, 16, 18));
                     c.drawRoundRect(avRect, 18f, 18f, avFill);
                     if (charThumb != null && !charThumb.isRecycled()) {
                         c.save();
@@ -166,13 +166,13 @@ public final class PotentialPosterExporter {
                         c.drawBitmap(charThumb, null, dst, new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG));
                         c.restore();
                     }
-                    borderP.setColor(Color.argb(145, 255, 208, 84));
+                    borderP.setColor(Color.argb(160, 255, 255, 255));
                     c.drawRoundRect(avRect, 18f, 18f, borderP);
 
                     TextPaint tpBold = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-                    tpBold.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+                    tpBold.setTypeface(tech.dynami.game.AppFont.regular(ctx));
                     TextPaint tpMono = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-                    tpMono.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+                    tpMono.setTypeface(tech.dynami.game.AppFont.regular(ctx));
 
                     String account = snapshot.optString("account", "Offline...");
                     int overallCenti = snapshot.optInt("overall", 0);
@@ -181,7 +181,7 @@ public final class PotentialPosterExporter {
                     float infoX = avRect.right + 28f;
                     tpBold.setTextSize(22f);
                     tpBold.setColor(Best20CardView.COL_ACCENT);
-                    c.drawText("DYNAMITE : REVIVAL  (ALPHA-TEST V02)", infoX, hdrRect.top + 48f, tpBold);
+                    c.drawText("DYNAMITE : REVIVAL  0.1", infoX, hdrRect.top + 48f, tpBold);
 
                     tpBold.setTextSize(46f);
                     tpBold.setColor(Color.WHITE);
@@ -268,7 +268,7 @@ public final class PotentialPosterExporter {
                     tpMono.setTextAlign(Paint.Align.CENTER);
                     tpMono.setTextSize(20f);
                     tpMono.setColor(Best20CardView.COL_FAINT);
-                    c.drawText("Generated by Dynamite : Revival (Alpha-Test v02)  ·  Potential & Records System",
+                    c.drawText("Generated by Dynamite : Revival 0.1  ·  Potential & Records System",
                         posterW * 0.5f, posterH - 26f, tpMono);
 
                     // 5. Save PNG to Pictures/DynamiteRevival via MediaStore (Android 10+) or External Files fallback

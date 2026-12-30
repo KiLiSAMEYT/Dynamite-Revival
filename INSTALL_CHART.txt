@@ -1,0 +1,352 @@
+===============================================================================
+  DYNAMITE : REVIVAL (0.1) — CHART INSTALLATION & FILE STRUCTURE GUIDE
+  HUONG DAN CAI CHART & CAU TRUC THU MUC / FILE (ENGLISH + TIENG VIET)
+===============================================================================
+
+-------------------------------------------------------------------------------
+  PART 1 — ENGLISH GUIDE
+-------------------------------------------------------------------------------
+
+1. WHERE CHARTS ARE STORED ON ANDROID
+-------------------------------------
+  App external data directory:
+    /storage/emulated/0/Android/data/tech.dynami.dynamite/files/
+
+  Note for Android 11 / 12 / 13 / 14 / 15 / 16+ (Scoped Storage):
+    Dynamite : Revival includes a built-in DocumentsProvider so you can manage
+    chart files directly in the system "Files" app without root:
+      Open System Files app -> Side Menu -> "Dynamite R" (Charts & OfflineRating)
+
+2. INSTALLATION METHODS
+-----------------------
+  Method 1 — In-App .ZIP Import (Recommended)
+    1. Open Dynamite : Revival.
+    2. Go to:  Option -> Others -> Import Charts (.zip)
+    3. Pick your chart pack .zip file.
+    4. The importer automatically:
+       - Strips common wrapper folders if present:
+           Charts/
+           files/
+           Documents/
+           tech.dynami.dynamite/files/
+           Android/data/tech.dynami.dynamite/files/
+           dynamite-charts-repository*/
+           Dynamite-Charts-Archive*/
+       - Guards against path traversal (".." / zip-slip) and ignores __MACOSX/.
+       - Safely merges incoming __rena_index_2 entries by UUID (existing entries
+         with other UUIDs are preserved, and __rena_index_2.bak is created).
+       - Reloads the song catalog and OfflineRating index immediately.
+
+  Method 2 — Direct File/Folder Copy (Files app / PC / ADB)
+    Copy song folders (and optionally __rena_index_2) directly into:
+      /storage/emulated/0/Android/data/tech.dynami.dynamite/files/
+    Or via PC with ADB:
+      adb push "My Song(Artist)" "/sdcard/Android/data/tech.dynami.dynamite/files/"
+    Restart the app (or trigger a reload) after copying.
+
+  Tip — Single-File Import & Backup Export:
+    - Option -> Others -> Export Backup (.zip) exports OfflineRating/ +
+      __rena_index_2 so you can back up or transfer scores and index metadata.
+    - Importing a standalone __rena_index_2, constants.csv, seed.csv,
+      seed_clear.txt, or ratings.sqlite3 routes it automatically to its proper
+      location inside files/ or files/OfflineRating/.
+
+3. SUPPORTED DIRECTORY & ARCHIVE STRUCTURES
+-------------------------------------------
+
+  [FORMAT A] Auto-Discovered Custom Song Folder (No __rena_index_2 Needed)
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Place one folder per song directly under files/ (or inside a .zip):
+
+    files/
+    └── My Song Title(Composer or Charter)/
+        ├── music.mp3          [REQUIRED] Main audio (.mp3, .ogg, .wav, .mp3.rnx)
+        ├── preview.mp3        [OPTIONAL] Audio filename containing "preview"
+        │                                 (falls back to main audio if omitted)
+        ├── cover.png          [OPTIONAL] Cover art (.png, .jpg, .jpeg, .webp,
+        │                                 .bmp, or .rnx; prefers names containing
+        │                                 cover, base, bg, or jacket)
+        ├── MySong_CASUAL.xml  [OPTIONAL] Chart XML (.xml or .xml.rnx)
+        ├── MySong_NORMAL.xml  [OPTIONAL]
+        ├── MySong_HARD.xml    [OPTIONAL]
+        ├── MySong_MEGA.xml    [OPTIONAL]
+        ├── MySong_GIGA.xml    [OPTIONAL]
+        └── MySong_TERA.xml    [OPTIONAL]
+
+  Auto-Discovery Naming Rules:
+    - Folder name format:  "Song Title(Author)"
+        Text before "("     -> Song Title
+        Text inside "(...)" -> Composer & Charter label
+        No parentheses      -> Folder name is used as Song Title
+    - At least 1 chart (.xml / .xml.rnx) AND 1 main audio file are required.
+    - Do NOT name a song folder "OfflineRating" (reserved for rating data).
+    - Difficulty tier & default level are auto-detected from the XML filename:
+        Filename contains CASUAL -> CASUAL (default Lv. 5)
+        Filename contains NORMAL -> NORMAL (default Lv. 8)
+        Filename contains HARD   -> HARD   (default Lv. 11)
+        Filename contains MEGA   -> MEGA   (default Lv. 13)
+        Filename contains GIGA   -> GIGA   (default Lv. 15)
+        Filename contains TERA   -> TERA   (default Lv. 16)
+        Any other filename       -> TERA   (default Lv. 12)
+    - High scores persist using a deterministic UUID hashed from folder name.
+    - If a song title + difficulty matches the OfflineRating constant table,
+      it is automatically flagged as Ranked for Potential (PTT) calculation.
+
+  [FORMAT B] Indexed Multi-Song Pack (With __rena_index_2)
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Standard Dynamite community/official pack layout:
+
+    pack.zip  (extracts into files/)
+    ├── __rena_index_2
+    ├── Quaint Echo(arcuit, Player)/
+    │   ├── Quaint Echo.mp3.rnx
+    │   ├── Quaint Echo_preview.mp3.rnx
+    │   ├── Quaint Echo_cover.jpg.rnx
+    │   ├── Quaint Echo_HARD.xml.rnx
+    │   ├── Quaint Echo_MEGA.xml.rnx
+    │   └── Quaint Echo_GIGA.xml.rnx
+    └── Another Song(Artist)/
+        ├── music.mp3
+        ├── preview.mp3
+        ├── cover.png
+        ├── normal.xml
+        └── mega.xml
+
+  __rena_index_2 Record Format (UTF-8, plain text):
+    Each song is one block starting with B.<uuid> and ending with E.
+
+      B.a1b2c3d4e5f60718293a4b5c
+      N?Quaint Echo
+      W?Renascent Sound Team
+      U?arcuit
+      D?arcuit;Player;ExtraCharter
+      C?Quaint Echo(arcuit, Player)/Quaint Echo_cover.jpg.rnx
+      S?Quaint Echo(arcuit, Player)/Quaint Echo.mp3.rnx
+      P?Quaint Echo(arcuit, Player)/Quaint Echo_preview.mp3.rnx
+      R?1
+      H?HARD,11;MEGA,13;GIGA,15
+      M?Quaint Echo(arcuit, Player)/Quaint Echo_HARD.xml.rnx;Quaint Echo(arcuit, Player)/Quaint Echo_MEGA.xml.rnx;Quaint Echo(arcuit, Player)/Quaint Echo_GIGA.xml.rnx
+      E.
+
+  __rena_index_2 Tag Reference:
+    B.<uuid>  Start of song record with unique ID (do not duplicate across songs)
+    N?        Song title
+    W?        Composer / music artist
+    U?        Default charter / noter name
+    D?        Optional per-difficulty charter names separated by ";"
+    C?        Cover image path relative to files/
+    S?        Main audio path relative to files/
+    P?        Preview audio path relative to files/
+    R?        Ranked flag: "1" = Ranked, "0" = Unranked
+              (auto-upgraded to Ranked if chart exists in OfflineRating table)
+    H?        Difficulty list separated by ";":
+                CLASS,LEVEL          or   CLASS,LEVEL,NOTER
+                CLASS in {CASUAL, NORMAL, HARD, MEGA, GIGA, TERA}
+    M?        Chart XML paths relative to files/, separated by ";"
+              (order must match the entries listed in H?)
+    E.        End of song record
+
+4. CHART .XML (<CMap>) FORMAT SPECIFICATION
+-------------------------------------------
+  Dynamite : Revival reads standard UTF-8 plain <CMap> XML files (as well as
+  encrypted/gzipped .xml.rnx files).
+
+  Minimal Working 3-Rail Example:
+
+    <?xml version="1.0" encoding="UTF-8" ?>
+    <CMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <m_path>MySong</m_path>
+      <m_barPerMin>35.25</m_barPerMin>
+      <m_timeOffset>0.0</m_timeOffset>
+      <m_leftRegion>MIXER</m_leftRegion>
+      <m_rightRegion>PAD</m_rightRegion>
+      <m_mapID>_map_MySong_H</m_mapID>
+
+      <!-- BOTTOM RAIL: note the DOUBLE <m_notes> wrapper -->
+      <m_notes>
+        <m_notes>
+          <CMapNoteAsset>
+            <m_id>0</m_id>
+            <m_type>NORMAL</m_type>
+            <m_time>4.0</m_time>
+            <m_position>0.75</m_position>
+            <m_width>1.5</m_width>
+            <m_subId>-1</m_subId>
+          </CMapNoteAsset>
+          <CMapNoteAsset>
+            <m_id>1</m_id>
+            <m_type>CHAIN</m_type>
+            <m_time>4.5</m_time>
+            <m_position>2.5</m_position>
+            <m_width>1.2</m_width>
+            <m_subId>-1</m_subId>
+          </CMapNoteAsset>
+          <CMapNoteAsset>
+            <m_id>2</m_id>
+            <m_type>HOLD</m_type>
+            <m_time>5.0</m_time>
+            <m_position>1.0</m_position>
+            <m_width>1.5</m_width>
+            <m_subId>3</m_subId>
+          </CMapNoteAsset>
+          <CMapNoteAsset>
+            <m_id>3</m_id>
+            <m_type>SUB</m_type>
+            <m_time>6.5</m_time>
+            <m_position>1.0</m_position>
+            <m_width>1.5</m_width>
+            <m_subId>-1</m_subId>
+          </CMapNoteAsset>
+        </m_notes>
+      </m_notes>
+
+      <!-- LEFT RAIL -->
+      <m_notesLeft>
+        <m_notes>
+          <CMapNoteAsset>
+            <m_id>0</m_id>
+            <m_type>CHAIN</m_type>
+            <m_time>8.0</m_time>
+            <m_position>1.5</m_position>
+            <m_width>1.5</m_width>
+            <m_subId>-1</m_subId>
+          </CMapNoteAsset>
+        </m_notes>
+      </m_notesLeft>
+
+      <!-- RIGHT RAIL -->
+      <m_notesRight>
+        <m_notes>
+          <CMapNoteAsset>
+            <m_id>0</m_id>
+            <m_type>NORMAL</m_type>
+            <m_time>9.0</m_time>
+            <m_position>2.0</m_position>
+            <m_width>1.5</m_width>
+            <m_subId>-1</m_subId>
+          </CMapNoteAsset>
+        </m_notes>
+      </m_notesRight>
+    </CMap>
+
+  Field & Formula Reference:
+    <m_barPerMin>   Measures (bars) per minute:  m_barPerMin = BPM / 4.0
+                    Example: 141 BPM -> 141 / 4 = 35.25
+                    msPerBar = 60000.0 / m_barPerMin
+    <m_timeOffset>  Chart offset:
+                      - If |m_timeOffset| < 25.0  -> BAR units
+                        (offsetMs = m_timeOffset * msPerBar)
+                      - If |m_timeOffset| >= 25.0 -> milliseconds directly
+    <m_leftRegion>  Left rail mode:  PAD | MIXER | MULTI | NONE (or CLOSE)
+    <m_rightRegion> Right rail mode: PAD | MIXER | MULTI | NONE (or CLOSE)
+    <m_id>          Integer ID unique within its own rail (Bottom / Left / Right)
+    <m_type>        NORMAL  - Tap note (m_subId = -1)
+                    CHAIN   - Slide/catch note (m_subId = -1)
+                    HOLD    - Long note head (m_subId = paired SUB note's m_id)
+                    SUB     - Long note tail on the same rail (m_subId = -1)
+    <m_time>        Note timestamp in BAR units:
+                      timeMs = m_time * msPerBar - offsetMs
+    <m_position>    Start edge coordinate in [0.0 .. 5.0]
+    <m_width>       Note width in [0.25 .. 5.0] (m_position + m_width <= 5.0)
+    <m_subId>       Paired SUB <m_id> for HOLD notes; "-1" for all other types
+
+  Important Nesting Rule:
+    - Bottom notes use DOUBLE <m_notes> tags:
+        <m_notes><m_notes> ... </m_notes></m_notes>
+    - Left & Right notes use:
+        <m_notesLeft><m_notes> ... </m_notes></m_notesLeft>
+        <m_notesRight><m_notes> ... </m_notes></m_notesRight>
+
+  Scoring & SDVX Note Info:
+    - Each NORMAL and CHAIN counts as 1 judge unit; each HOLD counts as 2
+      (head + SUB tail).
+    - SDVX Flick Notes are generated dynamically in-game when SDVX Mode is
+      enabled in Settings -> Gameplay; you do NOT need special XML tags.
+
+5. TROUBLESHOOTING
+------------------
+  - Song does not appear after copying/importing:
+      Check that the folder contains BOTH at least 1 audio file (.mp3/.ogg/.wav)
+      AND at least 1 chart file (.xml/.xml.rnx), and verify paths inside
+      __rena_index_2 match exact filenames (case-sensitive on Android!).
+  - Notes are slightly early/late for one song:
+      Open the in-game Pause menu and adjust "Song Offset" (-800 ms .. +800 ms),
+      or calibrate global offset via Option -> Gameplay -> Offset Wizard.
+  - Cover image is missing:
+      Confirm image is PNG/JPG/JPEG/WEBP/BMP (or valid .rnx) and filename
+      matches C? in __rena_index_2 (or sits directly in the song folder).
+  - Zip import skipped some files:
+      Make sure there are no ".." segments in entry paths inside the archive.
+
+
+===============================================================================
+  PHAN 2 — HUONG DAN TIENG VIET
+===============================================================================
+
+1. VI TRI LUU TRU CHART TREN ANDROID
+------------------------------------
+  Thu muc du lieu cua game:
+    /storage/emulated/0/Android/data/tech.dynami.dynamite/files/
+
+  Luu y tren Android 11 / 12 / 13 / 14 / 15 / 16+:
+    App tich hop san DocumentsProvider de truy cap truc tiep khong can root:
+      Mo ung dung "Tep" (Files) he thong -> Menu ben trai -> "Dynamite R"
+
+2. HAI CACH CAI CHART
+---------------------
+  Cach 1 — Nhap goi .zip truc tiep trong game (Khuyen dung)
+    1. Mo Dynamite : Revival -> Option -> Others -> Nhap goi bai (.zip).
+    2. Chon file .zip chua chart.
+    3. He thong se tu dong:
+       - Bo qua thu muc boc ngoai neu co: Charts/, files/, Documents/,
+         tech.dynami.dynamite/files/, Android/data/tech.dynami.dynamite/files/,
+         dynamite-charts-repository*/, Dynamite-Charts-Archive*/.
+       - Gop an toan file __rena_index_2 theo UUID (khong lam mat bai cu va
+         tu tao ban sao luu __rena_index_2.bak).
+       - Nap lai danh sach bai hat ngay lap tuc.
+
+  Cach 2 — Chep truc tiep thu muc (Ung dung Tep / PC / ADB)
+    Chep thu muc bai hat (va __rena_index_2 neu co) vao:
+      /storage/emulated/0/Android/data/tech.dynami.dynamite/files/
+
+3. HAI CAU TRUC FILE DUOC HO TRO
+--------------------------------
+  [DANG A] Thu muc bai hat tu nhan dien (khong can __rena_index_2)
+    files/
+    └── Ten Bai Hat(Tac Gia hoac Charter)/
+        ├── music.mp3          [BAT BUOC] Nhac chinh (.mp3/.ogg/.wav/.mp3.rnx)
+        ├── preview.mp3        [TUY CHON] File nhac co chu "preview"
+        ├── cover.png          [TUY CHON] Anh bia (.png/.jpg/.jpeg/.webp/.bmp)
+        └── MySong_HARD.xml    [BAT BUOC >= 1] File chart (.xml / .xml.rnx)
+
+    Quy tac tu nhan dien do kho tu ten file .xml:
+      CASUAL (Lv.5), NORMAL (Lv.8), HARD (Lv.11),
+      MEGA (Lv.13), GIGA (Lv.15), TERA (Lv.16), khac -> TERA (Lv.12).
+
+  [DANG B] Goi nhieu bai co chi muc __rena_index_2
+    Xem mau day du trong PHAN 1 muc 3 [FORMAT B]:
+      B.<uuid>  Bat dau block bai hat (UUID duy nhat)
+      N?        Ten bai hat          W?  Nha soan nhac
+      U?        Charter mac dinh     D?  Charter theo tung do kho (cach nhau ";")
+      C?        Duong dan anh bia    S?  Duong dan nhac chinh
+      P?        Duong dan preview    R?  1 = Ranked, 0 = Unranked
+      H?        Do kho: CLASS,LEVEL[,NOTER];...
+      M?        Duong dan .xml tuong ung voi H? (cach nhau ";")
+      E.        Ket thuc block bai hat
+
+4. LUU Y QUAN TRONG VE FILE CHART .XML (<CMap>)
+-----------------------------------------------
+  - m_barPerMin = BPM / 4.0  (vi du: 141 BPM -> 35.25)
+  - m_timeOffset tinh theo Bar neu |gia tri| < 25.0, tinh theo ms neu >= 25.0.
+  - Note thanh duoi (Bottom) phai nam trong HAI the <m_notes> long nhau:
+      <m_notes><m_notes> ... </m_notes></m_notes>
+  - Note thanh trai/phai nam trong <m_notesLeft><m_notes>...</m_notes></m_notesLeft>
+    va <m_notesRight><m_notes>...</m_notes></m_notesRight>.
+  - Cac loai note: NORMAL, CHAIN, HOLD (m_subId tro toi m_id cua SUB cung thanh),
+    SUB (diem ket thuc cua note HOLD).
+  - SDVX Flick Note duoc tao tu dong trong game khi bat SDVX Mode trong
+    Settings -> Gameplay, khong can them the rieng trong XML.
+  - Luu y phan biet CHU HOA / chu thuong cua ten file tren Android!
+
+===============================================================================
