@@ -28,6 +28,18 @@
 
 ---
 
+## Ảnh xem trước (Preview)
+
+| Single Play — Danh sách bài xếp chéo & Practice Mode | Bảng Potential (`PTT`) & Ranked / Unranked / Total 50 |
+| :---: | :---: |
+| ![Song Select](../../assets/preview_song_select.jpg) | ![Potential Score Board](../../assets/preview_score_board.jpg) |
+
+| Gameplay 3 thanh — Note giữ, thanh dọc & hiệu ứng Arcaea | Gameplay 3 thanh — Giao diện Trắng – Đen & Perfect Burst |
+| :---: | :---: |
+| ![Gameplay Hold & Side Rails](../../assets/preview_gameplay_hold.jpg) | ![Gameplay Perfect Burst](../../assets/preview_gameplay_burst.jpg) |
+
+---
+
 ## Tính năng nổi bật
 
 | Hệ thống / Tính năng | Chi tiết |
